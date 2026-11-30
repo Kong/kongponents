@@ -1,3 +1,10 @@
+## [9.66.18](https://github.com/Kong/kongponents/compare/v9.66.17...v9.66.18) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ktabledata:** reset offset cursor when sorting [KHCP-22284] ([#3513](https://github.com/Kong/kongponents/issues/3513)) ([5e86271](https://github.com/Kong/kongponents/commit/5e86271fca7bad785c0ac5884e287e5726910e9f))
+
 ## [9.66.17](https://github.com/Kong/kongponents/compare/v9.66.16...v9.66.17) (2026-11-18)
 
 
