@@ -3,7 +3,46 @@
     :links="inject('app-links', [])"
     title="KTableData"
   >
-    <div class="k-table-data-sandbox">
+    <div class="k-table-data-repro">
+      <SandboxSectionComponent
+        description="Server-side sorting with page-based pagination. Click a sortable header and watch the request log (and the Network tab)."
+        title="Repro: duplicate request on server-side sort"
+      >
+        <KTableData
+          :fetcher="reproFetcher"
+          :headers="reproHeaders"
+          hide-pagination-when-optional
+          :initial-fetcher-params="{ pageSize: 15 }"
+          row-key="id"
+        />
+
+        <div class="repro-log">
+          <div class="repro-log-header">
+            <strong>Fetcher calls: {{ reproRequests.length }}</strong>
+            <KButton
+              appearance="secondary"
+              size="small"
+              @click="reproRequests = []"
+            >
+              Clear
+            </KButton>
+          </div>
+          <ol>
+            <li
+              v-for="(request, index) in reproRequests"
+              :key="index"
+            >
+              <code>{{ request.time }}</code> — <code>{{ request.url }}</code>
+            </li>
+          </ol>
+        </div>
+      </SandboxSectionComponent>
+    </div>
+
+    <div
+      v-if="false"
+      class="k-table-data-sandbox"
+    >
       <!-- Props -->
       <SandboxTitleComponent
         is-subtitle
@@ -473,6 +512,33 @@ const fetcher = async (): Promise<any> => {
   }
 }
 
+const reproHeaders: TableDataHeader[] = [
+  { key: 'name', label: 'Full Name', sortable: true },
+  { key: 'username', label: 'Username', sortable: true },
+  { key: 'email', label: 'Email' },
+]
+
+const reproRequests = ref<Array<{ time: string, url: string }>>([])
+
+const reproFetcher = async ({ page, pageSize, sortColumnKey, sortColumnOrder }: any): Promise<any> => {
+  const params = new URLSearchParams({ _page: String(page), _limit: String(pageSize) })
+  if (sortColumnKey) {
+    params.set('_sort', sortColumnKey)
+    params.set('_order', sortColumnOrder)
+  }
+  const url = `https://jsonplaceholder.typicode.com/users?${params.toString()}`
+
+  reproRequests.value.push({ time: new Date().toISOString().slice(11, 23), url })
+
+  const response = await fetch(url)
+  const responseData = await response.json()
+
+  return {
+    data: responseData,
+    total: Number(response.headers.get('x-total-count')) || responseData.length,
+  }
+}
+
 const emptyFetcher = async (): Promise<any> => {
   // Fake delay
   await new Promise((resolve) => setTimeout(resolve, 2000))
@@ -574,6 +640,19 @@ const getRowOneTwoLink = (row: Record<string, any>): RowLink => {
 </script>
 
 <style lang="scss" scoped>
+.k-table-data-repro {
+  .repro-log {
+    font-size: var(--kui-font-size-20, $kui-font-size-20);
+    margin-top: var(--kui-space-60, $kui-space-60);
+  }
+
+  .repro-log-header {
+    align-items: center;
+    display: flex;
+    gap: var(--kui-space-50, $kui-space-50);
+  }
+}
+
 .k-table-data-sandbox {
   .horizontal-container {
     display: flex;

@@ -588,6 +588,28 @@ describe('KTableData', () => {
       expect(fetcher).toHaveBeenCalledTimes(1)
     })
 
+    it('should call the fetcher once per server-side sort change', async () => {
+      const fetcher = vi.fn(() => ({ data: options.data, total: options.data.length }))
+
+      await render(KTableData, {
+        props: {
+          headers: options.headers,
+          fetcher,
+          cacheIdentifier: 'server-side-sort-single-fetch',
+        },
+      })
+
+      await expect.poll(() => fetcher.mock.calls.length).toBe(1)
+
+      await page.getByTestId('table-header-name').click()
+      await expect.poll(() => fetcher.mock.calls.length).toBe(2)
+      expect(fetcher).toHaveBeenLastCalledWith({ ...DEFAULT_FETCHER_PARAMS, pageSize: DEFAULT_PAGE_SIZE, sortColumnKey: 'name', sortColumnOrder: 'asc' })
+
+      // wait past the 500ms debounce previously used to revalidate after a sort
+      await new Promise(resolve => setTimeout(resolve, 800))
+      expect(fetcher).toHaveBeenCalledTimes(2)
+    })
+
     it('should respect initial sort order from initial fetcher params', async () => {
       await render(KTableData, {
         props: {
