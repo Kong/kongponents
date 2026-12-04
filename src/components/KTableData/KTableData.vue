@@ -452,7 +452,6 @@ const stateData = computed((): SwrvStateData => ({
   state: state.value,
 }))
 const tableState = computed((): TableState => fetcherIsLoading.value ? 'loading' : fetcherError.value ? 'error' : 'success')
-const { debouncedFn: debouncedRevalidate } = useDebounce(_revalidate, 500)
 
 const sortHandler = ({ sortColumnKey: columnKey, prevKey, sortColumnOrder: sortOrder }: TableSortPayload<ColumnKey>, emitSortEvent: boolean = true): void => {
   initialSortHandled.value = true
@@ -500,8 +499,6 @@ const sortHandler = ({ sortColumnKey: columnKey, prevKey, sortColumnOrder: sortO
     } else {
       defaultClientSideSorter(columnKey, prevKey, sortColumnOrder.value, tableData.value)
     }
-  } else if (!paginationAttributes?.offset) {
-    debouncedRevalidate()
   }
 }
 
