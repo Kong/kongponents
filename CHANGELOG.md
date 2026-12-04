@@ -1,3 +1,10 @@
+## [9.66.19](https://github.com/Kong/kongponents/compare/v9.66.18...v9.66.19) (2026-12-04)
+
+
+### Bug Fixes
+
+* **ktabledata:** double fetcher call on sort ([#3519](https://github.com/Kong/kongponents/issues/3519)) ([bafdc35](https://github.com/Kong/kongponents/commit/bafdc35aeb098cb0700cbc59b95742a2ef801fb8))
+
 ## [9.66.18](https://github.com/Kong/kongponents/compare/v9.66.17...v9.66.18) (2026-11-30)
 
 
