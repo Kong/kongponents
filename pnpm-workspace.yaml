@@ -40,25 +40,27 @@ overrides:
   brace-expansion@>=2.0.0 <5.0.9: '>=5.0.12 <6.0.0'
   browserslist@<=4.28.6: '>=4.28.7'
   colord@<2.9.4: '>=2.9.4 <3.0.0'
+  cross-spawn@<6.0.7: '>=6.0.7 <7.0.0'
+  cross-spawn@>=7.0.0 <7.1.0: '>=7.1.0 <8.0.0'
   devalue@<5.9.2: '>=5.9.2 <6.0.0'
   esbuild: '>=0.28.1'
   fast-uri@>=3.0.0 <3.1.9: '>=3.1.9 <4.0.0'
   form-data@>=4.0.0 <4.0.6: '>=4.0.6'
-  glob@>=9.0.0 <=14.0.1: '>=14.0.2'
-  handlebars@<4.7.10: '>=4.7.10'
-  immutable@>=5.0.0-beta.1 <5.1.8: '>=5.1.8 <6.0.0'
-  js-yaml@<5.4.1: '>=5.4.1 <6.0.0'
-  launch-editor@<=2.14.1: '>=2.14.2'
-  lodash@<=4.17.23: '>=4.18.0'
-  minimatch@<11.0.1: '>=11.0.1'
   # glob@7 (commitizen, copyfiles) reads minimatch's legacy `_glob` segment property,
   # which only exists in minimatch 3; pair it with a real minimatch 3 or glob.sync
   # throws "Cannot read properties of undefined (reading 'charAt')" (breaks `pnpm commit`).
   # minimatch@3.1.5 is the final patched 3.x release, so this keeps the audit fix intact
   # for every other consumer.
   'glob@7>minimatch': '3.1.5'
+  glob@>=9.0.0 <=14.0.5: '>=14.0.6'
+  handlebars@<4.7.10: '>=4.7.10'
+  immutable@>=5.0.0-beta.1 <5.1.8: '>=5.1.8 <6.0.0'
+  js-yaml@<5.4.1: '>=5.4.1 <6.0.0'
+  launch-editor@<=2.14.1: '>=2.14.2'
+  lodash@<=4.17.23: '>=4.18.0'
+  minimatch@<11.0.8: '>=11.0.8'
   nanoid@<3.3.18: '>=3.3.18'
-  node-forge@<=1.4.0: '>=1.4.1'
+  node-forge@<=1.4.3: '>=1.4.4'
   nuxt@>=4.0.0 <4.6.3: '>=4.6.3'
   postcss-selector-parser@>=7.0.0 <7.1.6: '>=7.1.6 <8.0.0'
   postcss@<=8.5.17: '>=8.5.23'
@@ -75,13 +77,16 @@ overrides:
   source-map-js@>=1.0.0 <1.2.2: '>=1.2.2 <2.0.0'
   svgo@>=4.0.0 <4.1.0: '>=4.1.0 <5.0.0'
   systeminformation@<=5.31.6: '>=5.31.7 <6.0.0'
-  tar@<=7.5.18: '>=7.5.19 <8.0.0'
+  # tar 7.5.24 is the last 7.x, but the Dec 2026 advisories (e.g. GHSA-7c32-79xj-j3jp)
+  # are only fixed in 8.0.2+.
+  tar@<8.0.2: '>=8.0.2'
+  terser@>=5.0.0 <5.51.3: '>=5.51.3'
   tmp: '>=0.2.7'
   undici@<6.29.1: '>=6.29.1 <7.0.0'
   undici@>=7.0.0 <7.30.1: '>=7.30.1 <8.0.0'
   undici@>=8.0.0 <8.12.2: '>=8.12.2 <9.0.0'
   vite: '>=7.3.7 <8.0.0'
-  ws@>=8.0.0 <8.21.0: '>=8.21.1'
+  ws@>=8.0.0 <8.23.0: '>=8.23.0'
 
 # When set to no-downgrade, pnpm will fail if a package's trust level has decreased compared to previous releases
 trustPolicy: no-downgrade
