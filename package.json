@@ -117,7 +117,7 @@
     "@vue/compiler-sfc": "3.5.43",
     "@vue/tsconfig": "^0.9.1",
     "@vueuse/core": "^14.4.0",
-    "autoprefixer": "^10.6.1",
+    "autoprefixer": "^10.7.0",
     "boxen": "^8.0.1",
     "commitizen": "^4.3.2",
     "copyfiles": "^2.4.1",
