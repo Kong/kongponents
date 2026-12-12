@@ -117,7 +117,7 @@
     "@vue/compiler-sfc": "3.5.43",
     "@vue/tsconfig": "^0.9.1",
     "@vueuse/core": "^14.4.0",
-    "autoprefixer": "^10.6.1",
+    "autoprefixer": "^10.7.1",
     "boxen": "^8.0.1",
     "commitizen": "^4.3.2",
     "copyfiles": "^2.4.1",
@@ -221,7 +221,7 @@
   },
   "packageManager": "pnpm@10.34.5",
   "volta": {
-    "node": "24.22.3",
+    "node": "24.23.0",
     "pnpm": "10.34.5"
   },
   "config": {
