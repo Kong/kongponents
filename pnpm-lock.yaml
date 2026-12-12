@@ -94,7 +94,7 @@ importers:
         specifier: ^3.1.2
         version: 3.1.2(@popperjs/core@2.11.8)(vue@3.5.43(typescript@5.9.3))
       virtua:
-        specifier: ^0.53.5
+        specifier: ^0.53.6
         version: 0.53.6(vue@3.5.43(typescript@5.9.3))
       vue-clamp:
         specifier: ^1.7.2
@@ -4297,6 +4297,7 @@ packages:
   marked-terminal@7.3.0:
     resolution: {integrity: sha512-t4rBvPsHc57uE/2nJOLmMbZCQ4tgAccAED3ngXQqW6g+TxA488JzJ+FK3lQkzBQOI1mRV/r/Kq+1ZlJ4D0owQw==}
     engines: {node: '>=16.0.0'}
+    deprecated: Contains a bug, please upgrade to 7.3.1
     peerDependencies:
       marked: '>=1 <16'
 
