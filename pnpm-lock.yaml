@@ -119,8 +119,8 @@ importers:
         specifier: ^2.2.2
         version: 2.2.3
       '@kong-ui-public/sandbox-layout':
-        specifier: 2.8.7
-        version: 2.8.7(vue@3.5.43(typescript@5.9.3))
+        specifier: 2.8.13
+        version: 2.8.13(vue@3.5.43(typescript@5.9.3))
       '@kong/design-tokens':
         specifier: 3.5.2
         version: 3.5.2
@@ -1209,8 +1209,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kong-ui-public/sandbox-layout@2.8.7':
-    resolution: {integrity: sha512-JLJo7Tue7e38gfMULRMyyArJB5FcPHU5uwR+1OR0tUCnsEjEzT7J9rV65oP2mGukOJdn7MsMQCzcNCOanDX+ow==}
+  '@kong-ui-public/sandbox-layout@2.8.13':
+    resolution: {integrity: sha512-Rgj+1Q3v6sKUFJ47N0lRoMw3MLZWYRCocelnvnSSH1ufvPCXYDxFjY84ub3ewx1iYzxz5ENFcqcS8rdASxEcrw==}
     peerDependencies:
       vue: '>= 3.3.13 < 4'
 
@@ -1236,6 +1236,12 @@ packages:
 
   '@kong/icons@1.64.0':
     resolution: {integrity: sha512-OQWI1OtVFD0qA1ngDOVnCmK2EFUbtjCcyqG8S8y0rPI+9dQNVw/3kXO2yargA0deu4JdDMb3+KsP5WaoKuGFTA==}
+    engines: {node: '>=18.17.0', pnpm: '>=10.28.2'}
+    peerDependencies:
+      vue: '>= 3.3.4 < 4'
+
+  '@kong/icons@1.65.0':
+    resolution: {integrity: sha512-+MCaVk85TJLW36897LBh1Pj9TfmEnX2cna9ac6GkUDK+SP9YjQSfXTK52Ek6MVbj7r0Kc6Jkiu7hNZHkU5sECw==}
     engines: {node: '>=18.17.0', pnpm: '>=10.28.2'}
     peerDependencies:
       vue: '>= 3.3.4 < 4'
@@ -4297,6 +4303,7 @@ packages:
   marked-terminal@7.3.0:
     resolution: {integrity: sha512-t4rBvPsHc57uE/2nJOLmMbZCQ4tgAccAED3ngXQqW6g+TxA488JzJ+FK3lQkzBQOI1mRV/r/Kq+1ZlJ4D0owQw==}
     engines: {node: '>=16.0.0'}
+    deprecated: Contains a bug, please upgrade to 7.3.1
     peerDependencies:
       marked: '>=1 <16'
 
@@ -7747,9 +7754,9 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kong-ui-public/sandbox-layout@2.8.7(vue@3.5.43(typescript@5.9.3))':
+  '@kong-ui-public/sandbox-layout@2.8.13(vue@3.5.43(typescript@5.9.3))':
     dependencies:
-      '@kong/icons': 1.64.0(vue@3.5.43(typescript@5.9.3))
+      '@kong/icons': 1.65.0(vue@3.5.43(typescript@5.9.3))
       vue: 3.5.43(typescript@5.9.3)
 
   '@kong/design-tokens@3.5.2': {}
@@ -7783,6 +7790,10 @@ snapshots:
       vue-eslint-parser: 10.4.1(eslint@9.39.5(jiti@2.7.0))
 
   '@kong/icons@1.64.0(vue@3.5.43(typescript@5.9.3))':
+    dependencies:
+      vue: 3.5.43(typescript@5.9.3)
+
+  '@kong/icons@1.65.0(vue@3.5.43(typescript@5.9.3))':
     dependencies:
       vue: 3.5.43(typescript@5.9.3)
 
