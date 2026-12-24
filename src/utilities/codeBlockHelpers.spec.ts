@@ -48,6 +48,12 @@ describe('getMatchingLineNumbers', () => {
   it('gets matched line numbers by regexp match with case sensitivity', () => {
     expect(getMatchingLineNumbers(code, 'TRU.', true)).toEqual([])
   })
+
+  it('finishes and ignores empty matches when the regexp can match an empty string', () => {
+    expect(getMatchingLineNumbers(code, 'jsx|', true)).toEqual([14])
+    expect(getMatchingLineNumbers(code, 'z*', true)).toEqual([])
+    expect(getMatchingLineNumbers(code, '^', true)).toEqual([])
+  })
 })
 
 describe('escapeInnerHTML', () => {
@@ -210,6 +216,14 @@ describe('highlightMatchingChars', () => {
   "markup": "&lt;div class="title">Hello &amp; Hi.&lt;/div>",
 }
 `)}`)
+  })
+})
+
+describe('highlightMatchingChars with a regexp that can match an empty string', () => {
+  it('finishes and only wraps non-empty matches', () => {
+    expect(highlightMatchingChars('a jsx <b>', 'jsx|', true)).toBe(`a ${wrapMark('jsx')} &lt;b>`)
+    expect(highlightMatchingChars('foo', 'z*', true)).toBe('foo')
+    expect(highlightMatchingChars('foo', '^', true)).toBe('foo')
   })
 })
 
