@@ -93,6 +93,12 @@ function getAllMatchingLineNumbersByRegExp(code: string, query: string, lineOffs
   let match
 
   while ((match = regExp.exec(code)) !== null) {
+    // An empty match (e.g. from `foo|` or `a*`) does not advance `lastIndex`, so move on to avoid an infinite loop
+    if (match[0] === '') {
+      regExp.lastIndex++
+      continue
+    }
+
     // Start/end offsets of the matched text
     const startOffset = match.index
     const endOffset = match.index + match[0].length - 1
@@ -168,6 +174,12 @@ export function highlightMatchingChars(code: string, query: string, isRegExpMode
   let match: RegExpExecArray | null
 
   while ((match = regExp.exec(code)) !== null) {
+    // An empty match (e.g. from `foo|` or `a*`) does not advance `lastIndex`, so move on to avoid an infinite loop
+    if (match[0] === '') {
+      regExp.lastIndex++
+      continue
+    }
+
     const matchIndex = match.index
     // escape last match end to current match start
     result += skipEscape ? code.slice(lastIndex, matchIndex) : escapeInnerHTML(code.slice(lastIndex, matchIndex))
